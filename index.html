@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYRAU — Манифест стиля Атырау</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <section id="introScreen" class="hero-section">
+        <header class="hero">
+            <h1 class="logo">STYRAU</h1>
+            <div class="divider"></div>
+            <p class="tagline">Против модных клонов • Атырау 2026</p>
+        </header>
+        <section class="manifesto-card">
+            <div class="manifesto-content">
+                <h2>Кризис моды в Атырау</h2>
+                <p class="main-problem-text">Город заполнили одинаковые образы. Мы поможем тебе найти себя в реальных магазинах нашего города.</p>
+                <button class="cta-button gold-btn" onclick="showApp()">Создать свой образ →</button>
+            </div>
+        </section>
+    </section>
+
+    <main id="appScreen" class="app-card hidden">
+        <button class="back-link" onclick="showIntro()">← Назад</button>
+        <div class="input-grid">
+            <div class="field">
+                <label>Пол</label>
+                <select id="gender">
+                    <option value="male">Мужчина</option>
+                    <option value="female">Женщина</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Стиль</label>
+                <select id="styleChoice">
+                    <option value="Streetwear">Streetwear (Уличный)</option>
+                    <option value="Grunge">Grunge (Рок/Протест)</option>
+                    <option value="OldMoney">Old Money (Классика)</option>
+                    <option value="Casual">Casual (Повседневный)</option>
+                    <option value="Sporty">Sporty / Techwear</option>
+                </select>
+            </div>
+            <div class="field full-width">
+                <label>Рост: <span id="hVal">175</span> см</label>
+                <input type="range" id="height" min="140" max="210" value="175" oninput="updateVal('hVal', this.value)">
+            </div>
+            <div class="field full-width">
+                <label>Вес: <span id="wVal">70</span> кг</label>
+                <input type="range" id="weight" min="40" max="130" value="70" oninput="updateVal('wVal', this.value)">
+            </div>
+            <div class="field full-width">
+                <label>Бюджет</label>
+                <select id="budget">
+                    <option value="low">Эконом (Дина, Насиха, Коктем)</option>
+                    <option value="mid" selected>Средний (Baizaar, Тамаша)</option>
+                    <option value="high">Премиум (Infinity Mall, Бутики)</option>
+                </select>
+            </div>
+        </div>
+        <button class="cta-button" onclick="generateStyle()">Получить рекомендации</button>
+    </main>
+
+    <section id="resultArea" class="hidden fade-in">
+        <div class="result-layout">
+            <div class="res-box primary-res">
+                <h4>Твой персональный подбор</h4>
+                <div id="styleImages" class="preview-grid"></div>
+                <p id="resDesc"></p>
+                <div class="fit-advice" id="fitAdvice"></div>
+            </div>
+            <div class="res-box accent-res">
+                <h4>Маршрут по Атырау</h4>
+                <div id="resShops" class="shops-list"></div>
+                <div class="price-tag" id="resPrice"></div>
+            </div>
+        </div>
+    </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
